@@ -1,0 +1,81 @@
+{
+  "name": "dsh-peak-usage",
+  "version": "0.2.2",
+  "description": "DeepSeek peak / off-peak pricing and session usage, shown natively in the DSH Go composer with an optional account balance.",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "data",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-go",
+    "deepseek",
+    "pricing",
+    "peak",
+    "off-peak",
+    "usage",
+    "cost"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "峰谷与用量",
+      "en": "Rates & usage"
+    },
+    "icon": "clock",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "copy",
+          "label": {
+            "zh": "复制用量",
+            "en": "Copy usage"
+          },
+          "icon": "copy"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "dsstatus",
+          "icon": "clock",
+          "panel": "dspanel"
+        }
+      ],
+      "panels": [
+        {
+          "id": "dspanel",
+          "title": {
+            "zh": "峰谷与用量",
+            "en": "Rates & usage"
+          },
+          "icon": "coin",
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
+}
